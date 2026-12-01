@@ -1,0 +1,261 @@
+[
+  {
+    "architecture": "mobilenet_v3",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Watermelon_dragonfruit_MobileNetV3.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Watermelon_dragonfruit_MobileNetV3.onnx",
+    "num_classes": 4,
+    "labels": {
+      "2": "Dragon Fruit",
+      "3": "Watermelon",
+      "1": "Dragon Fruit"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 72.54,
+    "onnx_size_mb": 72.53,
+    "verified_parity": true,
+    "verified_max_box_diff": 0.000244140625,
+    "verified_max_score_diff": 2.562999725341797e-06
+  },
+  {
+    "architecture": "mobilenet_v3",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Kiwi_MobileNetV3.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Kiwi_MobileNetV3.onnx",
+    "num_classes": 2,
+    "labels": {
+      "1": "Kiwi"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 72.5,
+    "onnx_size_mb": 72.5,
+    "verified_parity": true,
+    "verified_max_box_diff": 9.1552734375e-05,
+    "verified_max_score_diff": 4.5299530029296875e-06
+  },
+  {
+    "architecture": "mobilenet_v3",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Orange_MobileNetV3.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Orange_MobileNetV3.onnx",
+    "num_classes": 2,
+    "labels": {
+      "1": "Orange"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 72.5,
+    "onnx_size_mb": 72.5,
+    "verified_parity": true,
+    "verified_max_box_diff": 9.1552734375e-05,
+    "verified_max_score_diff": 1.9669532775878906e-06
+  },
+  {
+    "architecture": "efficientnet_b0",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Watermelon_dragonfruit_EfficientNetB0.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Watermelon_dragonfruit_EfficientNetB0.onnx",
+    "num_classes": 4,
+    "labels": {
+      "1": "Dragon Fruit",
+      "2": "Watermelon",
+      "3": "Watermelon"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 78.85,
+    "onnx_size_mb": 78.83,
+    "verified_parity": true,
+    "verified_max_box_diff": 0.00341796875,
+    "verified_max_score_diff": 3.905594348907471e-05
+  },
+  {
+    "architecture": "efficientnet_b0",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Kiwi_EfficientnetB0.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Kiwi_EfficientnetB0.onnx",
+    "num_classes": 2,
+    "labels": {
+      "1": "Kiwi"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 78.81,
+    "onnx_size_mb": 78.79,
+    "verified_parity": true,
+    "verified_max_box_diff": 0.00042724609375,
+    "verified_max_score_diff": 6.735324859619141e-06
+  },
+  {
+    "architecture": "efficientnet_b0",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Orange_EfficientnetB0.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Orange_EfficientnetB0.onnx",
+    "num_classes": 3,
+    "labels": {
+      "1": "Orange",
+      "2": "Orange"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 78.83,
+    "onnx_size_mb": 78.81,
+    "verified_parity": true,
+    "verified_max_box_diff": 0.0008544921875,
+    "verified_max_score_diff": 3.5017728805541992e-06
+  },
+  {
+    "architecture": "resnet50",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Watermelon_dragonfruit_ResNet50.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Watermelon_dragonfruit_ResNet50.onnx",
+    "num_classes": 3,
+    "labels": {
+      "1": "Dragon Fruit",
+      "2": "Watermelon"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 158.07,
+    "onnx_size_mb": 157.97,
+    "verified_parity": true,
+    "verified_max_box_diff": 0.0003662109375,
+    "verified_max_score_diff": 1.5497207641601562e-05
+  },
+  {
+    "architecture": "resnet50",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Kiwi_ResNet50.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Kiwi_ResNet50.onnx",
+    "num_classes": 2,
+    "labels": {
+      "1": "Kiwi"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 158.05,
+    "onnx_size_mb": 157.95,
+    "verified_parity": true,
+    "verified_max_box_diff": 7.62939453125e-05,
+    "verified_max_score_diff": 1.5050172805786133e-06
+  },
+  {
+    "architecture": "resnet50",
+    "source_pt": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models\\Orange_ResNet50.pt",
+    "onnx_file": "C:\\Users\\User\\Desktop\\fruitrecognition_system\\fruitrecognition\\models_onnx\\Orange_ResNet50.onnx",
+    "num_classes": 3,
+    "labels": {
+      "1": "Orange",
+      "2": "Orange"
+    },
+    "input_name": "images",
+    "input_shape": [
+      1,
+      3,
+      "height",
+      "width"
+    ],
+    "input_dtype": "float32 (RGB in [0, 1])",
+    "output_names": [
+      "boxes",
+      "labels",
+      "scores"
+    ],
+    "opset_version": 17,
+    "pt_size_mb": 158.07,
+    "onnx_size_mb": 157.97,
+    "verified_parity": true,
+    "verified_max_box_diff": 9.1552734375e-05,
+    "verified_max_score_diff": 1.0132789611816406e-06
+  }
+]

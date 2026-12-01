@@ -1,0 +1,23 @@
+{
+  "mobilenet_v3": {
+    "mode": "logistic_score",
+    "slope_a": 2.639347,
+    "intercept_b": -1.480121,
+    "samples": 98,
+    "empirical_precision": 0.6122
+  },
+  "efficientnet_b0": {
+    "mode": "logistic_score",
+    "slope_a": 4.180486,
+    "intercept_b": -2.725966,
+    "samples": 211,
+    "empirical_precision": 0.5877
+  },
+  "resnet50": {
+    "mode": "logistic_score",
+    "slope_a": 4.062694,
+    "intercept_b": -2.385602,
+    "samples": 186,
+    "empirical_precision": 0.6989
+  }
+}

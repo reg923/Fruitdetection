@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FruitScan – Fruit Recognition &amp; Model Comparison</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css?v=20261201_09">
+</head>
+<body>
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-stars"></div>
+    <div class="aurora-ribbon ribbon-main"></div>
+    <div class="aurora-ribbon ribbon-blue"></div>
+    <div class="aurora-ribbon ribbon-teal"></div>
+  </div>
+  <div class="app-layout">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo_icon.png" alt="FruitScan Logo" class="brand-logo" onerror="this.src='favicon.png'">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">FRUITSCAN</div>
+          <span class="brand-tag">Fruit Recognition</span>
+        </div>
+      </div>
+
+      <!-- Direct Role Selector (3 Separate Sidebars) -->
+      <div class="sidebar-role-switcher" id="sidebarRoleSwitcher" role="group" aria-label="Select Role">
+        <button type="button" class="role-switch-btn active" data-role="watchman">
+          <span class="sidebar-role-dot dot-watchman" aria-hidden="true"></span>
+          <span>Farm Watchman</span>
+        </button>
+        <button type="button" class="role-switch-btn" data-role="manager">
+          <span class="sidebar-role-dot dot-manager" aria-hidden="true"></span>
+          <span>Farm Manager</span>
+        </button>
+        <button type="button" class="role-switch-btn" data-role="admin">
+          <span class="sidebar-role-dot dot-admin" aria-hidden="true"></span>
+          <span>Admin</span>
+        </button>
+      </div>
+
+      <!-- SIDEBAR 1: FARM WATCHMAN (Fruit Scanner) -->
+      <nav class="nav-menu role-nav-menu active" id="sidebarMenuWatchman" data-role-menu="watchman">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-tab="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Scan History</span>
+          <span class="badge-counter" id="historyNavCounter">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="metrics">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Model Metrics</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- SIDEBAR 2: FARM MANAGER (Focused Harvest & Batch Review) -->
+      <nav class="nav-menu role-nav-menu" id="sidebarMenuManager" data-role-menu="manager" hidden>
+        <button class="nav-item active" data-tab="mgr-overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+          </svg>
+          <span>Harvest Overview</span>
+        </button>
+
+        <button class="nav-item" data-tab="mgr-audit">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Batch Review</span>
+          <span class="badge-counter" id="mgrPendingBadge">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="mgr-targets">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="6"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+          </svg>
+          <span>Targets &amp; Alerts</span>
+          <span class="badge-counter" id="mgrAlertsBadge">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- SIDEBAR 3: ADMIN -->
+      <nav class="nav-menu role-nav-menu" id="sidebarMenuAdmin" data-role-menu="admin" hidden>
+        <button class="nav-item active" data-tab="adm-overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>System Overview</span>
+        </button>
+
+        <button class="nav-item" data-tab="adm-config">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Scan Rules &amp; Models</span>
+        </button>
+
+        <button class="nav-item" data-tab="adm-users">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <polyline points="17 11 19 13 23 9"></polyline>
+          </svg>
+          <span>Team &amp; Access</span>
+        </button>
+
+        <button class="nav-item" data-tab="adm-audit">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>AI Models &amp; Scan Logs</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Sidebar Profile Entry -->
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item sidebar-profile-btn" id="sidebarProfileBtn" data-tab="profile" aria-label="Open Farmer Profile">
+          <div class="sidebar-avatar" id="sidebarProfileAvatar">
+            <img id="sidebarAvatarImg" alt="Profile photo" hidden>
+            <span class="sidebar-avatar-initials" id="sidebarAvatarInitials">F</span>
+          </div>
+          <div class="sidebar-profile-meta">
+            <div class="sidebar-profile-name" id="sidebarProfileName">Farmer</div>
+            <div class="sidebar-profile-role" id="sidebarProfileFarm" hidden></div>
+          </div>
+          <svg class="sidebar-profile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      <!-- HEADER CONTAINER (Full-width Glass Banner) -->
+      <header class="app-header">
+        <div class="header-info">
+          <div class="eyebrow" id="greetingEyebrow">Good day, Farmer</div>
+          <h1 class="header-title" id="pageTitle">Fruit Recognition</h1>
+          <p class="header-subtitle" id="pageSubtitle">Recognize and compare fruits across MobileNetV3, EfficientNet-B0, and ResNet50.</p>
+        </div>
+        <div class="header-right-cluster" id="headerRightCluster">
+          <div class="header-dashboard-chips" id="headerDashboardChips">
+            <button type="button" class="header-chip header-today-btn" id="headerTodayScansBtn" title="View today's recorded scans">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="headerTodayScansCount">Today: 0</span>
+            </button>
+          </div>
+          <div class="header-chip header-engine-pill" id="headerEngineStatus" title="ONNX inference backend status">
+            <span class="status-dot" id="headerBackendDot"></span>
+            <span id="headerBackendText">Checking ONNX</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="system-notice-banner hidden" id="systemNoticeBanner" role="status">
+        <span class="system-notice-badge" id="systemNoticeBadge">Notice</span>
+        <span class="system-notice-text" id="systemNoticeText"></span>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-pane active" id="tab-dashboard">
+        <div class="dashboard-grid">
+          <!-- STEP 1: PHOTO & DETECTION CARD -->
+          <div class="fruit-card step1-card">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Photo & Recognition</h2>
+                <p class="card-subtitle">Capture or upload a photo for fruit recognition</p>
+              </div>
+              <div class="toolbar-pill header-status-pill" id="detectionCounterPill">
+                <span class="live-dot"></span>
+                <span id="detectedCountSummary">Select a model to recognize</span>
+              </div>
+            </div>
+
+            <!-- Upload drop zone & centered prompt modal (visible when no image) -->
+            <div class="upload-container-wrap" id="uploadContainerWrap">
+              <div class="upload-dropzone" id="dropZone">
+                <input type="file" id="fileInput" accept="image/*" class="file-input-hidden">
+                <div class="upload-empty-state">
+                  <div class="upload-icon-circle">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                  </div>
+                  <div class="upload-primary-text">Drag & drop fruit photo here</div>
+                  <div class="upload-secondary-text">Or choose an option below to start recognition</div>
+                  <div class="upload-actions">
+                    <button type="button" class="btn btn-primary" id="btnBrowseFile">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                      <span>Browse Files</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btnOpenCamera">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                      </svg>
+                      <span>Take Photo</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Centered auto-fading prompt inside the upload container -->
+              <div class="upload-center-modal hidden" id="uploadPromptModal" role="status" aria-live="polite">
+                <div class="upload-center-modal-card">
+                  <div class="upload-modal-title" id="uploadPromptTitle">Upload a photo first</div>
+                </div>
+              </div>
+
+              <!-- Canvas & Image View (fixed to same upload container bounds) -->
+              <div class="canvas-container hidden" id="canvasContainer">
+                <div class="canvas-stage" id="canvasStage">
+                  <canvas id="detectionCanvas"></canvas>
+                  <!-- Scanning line effect overlay -->
+                  <div class="scanner-bar hidden" id="scannerBar"></div>
+                  <!-- Encounter overlay when image is not a fruit or unsupported -->
+                  <div class="canvas-encounter-overlay hidden" id="canvasEncounterOverlay" role="status" aria-live="polite">
+                    <span class="encounter-pill-dot"></span>
+                    <span id="canvasEncounterText">No supported fruit detected (Watermelon, Dragon Fruit, Kiwi, Orange only)</span>
+                  </div>
+                </div>
+
+                <!-- Floating Glass Toolbar -->
+                <div class="canvas-floating-toolbar">
+                  <div class="toolbar-actions">
+                    <button type="button" class="pill-btn active" id="btnToggleBoxes" title="Toggle Bounding Boxes">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <span id="boxesToggleText">Boxes ON</span>
+                    </button>
+                    <button type="button" class="pill-btn" id="btnClearPhoto" title="Clear current image">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                      <span>Clear</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Architecture Selector Bar -->
+            <div class="arch-selector-section">
+              <div class="section-label">SELECT ARCHITECTURE:</div>
+              <div class="arch-buttons-grid">
+                <button type="button" class="arch-btn" data-model="mobilenet_v3">
+                  <span class="arch-title">MobileNetV3</span>
+                </button>
+                <button type="button" class="arch-btn" data-model="efficientnet_b0">
+                  <span class="arch-title">EfficientNet-B0</span>
+                </button>
+                <button type="button" class="arch-btn" data-model="resnet50">
+                  <span class="arch-title">ResNet50</span>
+                </button>
+                <button type="button" class="arch-compare-btn" id="btnArchModelComparison" title="Compare All 3 Models Side-by-Side">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 3h5v5"></path>
+                    <path d="M4 20L21 3"></path>
+                    <path d="M21 16v5h-5"></path>
+                    <path d="M15 15l6 6"></path>
+                    <path d="M4 4l5 5"></path>
+                  </svg>
+                  <span id="compare3BtnText">Compare All 3</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Target Fruit & Confidence Threshold Dropdowns (Open Upward) + Detect Button -->
+            <div class="capsules-section">
+              <div class="section-label">FILTER TARGET FRUIT &amp; CONFIDENCE:</div>
+              <div class="target-filter-row">
+                <div class="fruit-dropdown" id="targetFruitDropdown" data-fruit="All">
+                  <button type="button" class="fruit-dropdown-trigger" id="targetFruitTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter Target Fruit">
+                    <span class="fruit-dropdown-value">
+                      <span class="fruit-dot" id="targetFruitTriggerDot" hidden></span>
+                      <span id="targetFruitTriggerText">All Fruits</span>
+                    </span>
+                    <svg class="fruit-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div class="fruit-dropdown-menu" id="targetFruitMenu" role="listbox" aria-label="Target Fruit Options" hidden>
+                    <button type="button" class="fruit-option active" data-filter="All" role="option" aria-selected="true">
+                      <span>All Fruits</span>
+                    </button>
+                    <button type="button" class="fruit-option" data-filter="Watermelon" role="option" aria-selected="false">
+                      <span class="fruit-dot fruit-dot-watermelon"></span>
+                      <span>Watermelon</span>
+                    </button>
+                    <button type="button" class="fruit-option" data-filter="Dragon Fruit" role="option" aria-selected="false">
+                      <span class="fruit-dot fruit-dot-dragon"></span>
+                      <span>Dragon Fruit</span>
+                    </button>
+                    <button type="button" class="fruit-option" data-filter="Kiwi" role="option" aria-selected="false">
+                      <span class="fruit-dot fruit-dot-kiwi"></span>
+                      <span>Kiwi</span>
+                    </button>
+                    <button type="button" class="fruit-option" data-filter="Orange" role="option" aria-selected="false">
+                      <span class="fruit-dot fruit-dot-orange"></span>
+                      <span>Orange</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="threshold-dropdown" id="confidenceThresholdDropdown" data-threshold="0.50">
+                  <button type="button" class="fruit-dropdown-trigger threshold-dropdown-trigger" id="confidenceThresholdTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter Confidence Threshold">
+                    <span class="fruit-dropdown-value">
+                      <span id="confidenceThresholdTriggerText">Threshold: 50%</span>
+                    </span>
+                    <svg class="fruit-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div class="fruit-dropdown-menu threshold-dropdown-menu" id="confidenceThresholdMenu" role="listbox" aria-label="Confidence Threshold Options" hidden>
+                    <button type="button" class="threshold-option" data-threshold="0.25" role="option" aria-selected="false">25%</button>
+                    <button type="button" class="threshold-option active" data-threshold="0.50" role="option" aria-selected="true">50%</button>
+                    <button type="button" class="threshold-option" data-threshold="0.75" role="option" aria-selected="false">75%</button>
+                    <button type="button" class="threshold-option" data-threshold="1.00" role="option" aria-selected="false">100%</button>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-detect-action" id="btnRunInference">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                  <span id="runInferenceBtnText">Detect</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: ANALYSIS & DETECTION RESULTS CARD -->
+          <div class="fruit-card step2-card">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Analysis & Recognition Results</h2>
+                <p class="card-subtitle">Recognized fruit counts and confidence scores</p>
+              </div>
+            </div>
+
+            <!-- Encounter Banner when no supported fruit is found -->
+            <div class="encounter-alert-banner hidden" id="unsupportedFruitBanner" role="status" aria-live="polite">
+              <div class="encounter-alert-icon" aria-hidden="true">!</div>
+              <div class="encounter-alert-body">
+                <div class="encounter-alert-title" id="encounterBannerTitle">Not a Fruit or Not Supported</div>
+                <div class="encounter-alert-desc" id="encounterBannerDesc">No supported fruit was detected. Only Watermelon, Dragon Fruit, Kiwi, and Orange are supported.</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="btnEncounterAction">Show All Fruits</button>
+            </div>
+
+            <!-- 4 Fruit Count Cards Grid -->
+            <div class="fruit-cards-grid">
+              <!-- Watermelon -->
+              <div class="fruit-summary-card fruit-watermelon" id="cardWatermelon">
+                <div class="fruit-card-info">
+                  <div class="fruit-card-name"><span class="fruit-dot fruit-card-dot"></span>Watermelon</div>
+                </div>
+                <div class="fruit-card-count" id="countWatermelonNum">0</div>
+              </div>
+
+              <!-- Dragon Fruit -->
+              <div class="fruit-summary-card fruit-dragon" id="cardDragonFruit">
+                <div class="fruit-card-info">
+                  <div class="fruit-card-name"><span class="fruit-dot fruit-card-dot"></span>Dragon Fruit</div>
+                </div>
+                <div class="fruit-card-count" id="countDragonFruitNum">0</div>
+              </div>
+
+              <!-- Kiwi -->
+              <div class="fruit-summary-card fruit-kiwi" id="cardKiwi">
+                <div class="fruit-card-info">
+                  <div class="fruit-card-name"><span class="fruit-dot fruit-card-dot"></span>Kiwi</div>
+                </div>
+                <div class="fruit-card-count" id="countKiwiNum">0</div>
+              </div>
+
+              <!-- Orange -->
+              <div class="fruit-summary-card fruit-orange" id="cardOrange">
+                <div class="fruit-card-info">
+                  <div class="fruit-card-name"><span class="fruit-dot fruit-card-dot"></span>Orange</div>
+                </div>
+                <div class="fruit-card-count" id="countOrangeNum">0</div>
+              </div>
+            </div>
+
+            <!-- Performance Metrics Bar -->
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-label">TOTAL FRUITS</div>
+                <div class="metric-value lime" id="metricTotalCount">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">AVG CONFIDENCE</div>
+                <div class="metric-value teal" id="metricAvgConf">0.0%</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">INFERENCE TIME</div>
+                <div class="metric-value amber" id="metricLatency">-- ms</div>
+              </div>
+            </div>
+
+            <!-- Detection Results Table -->
+            <div class="table-card-section">
+              <div class="table-header-row">
+                <div class="table-title">RECOGNIZED FRUITS TABLE</div>
+                <div class="table-count-badge" id="tableCountBadge">0 Boxes Found</div>
+              </div>
+
+              <div class="table-container">
+                <table class="detection-table" id="detectionTable">
+                  <thead>
+                    <tr>
+                      <th style="width: 48px;">#</th>
+                      <th>FRUIT CLASS</th>
+                      <th>CONFIDENCE</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detectionTableBody">
+                    <tr class="empty-row">
+                      <td colspan="3" class="text-center text-muted">No fruits recognized yet. Upload or take a photo to begin.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INLINE 3-MODEL COMPARISON RESULTS (OVERLAY ON DASHBOARD) -->
+        <div class="inline-comparison-panel hidden" id="inlineComparisonSection">
+          <div class="inline-comparison-inner">
+            <div class="comparison-header-card">
+              <div class="comparison-titles">
+                <h2 class="card-title">Model Comparison</h2>
+                <p class="card-subtitle">Side-by-side speed, confidence, and detected fruits for beginners &amp; farmers</p>
+              </div>
+              <div class="comparison-header-actions">
+                <span class="comp-takeaway-pill hidden" id="compTakeawayBadge">--</span>
+                <div class="export-dropdown" id="compExportDropdown">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnCompExportDropdown" aria-haspopup="true" aria-expanded="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Export</span>
+                    <svg class="chevron-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div class="export-dropdown-menu hidden" id="compExportDropdownMenu" role="menu">
+                    <button type="button" class="export-option-btn" id="btnCompExportCsv" role="menuitem">
+                      <span class="export-badge csv">CSV</span>
+                      <span>Export as CSV</span>
+                    </button>
+                    <button type="button" class="export-option-btn" id="btnCompExportPdf" role="menuitem">
+                      <span class="export-badge pdf">PDF</span>
+                      <span>Export as PDF</span>
+                    </button>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCloseInlineComparison">Close</button>
+              </div>
+            </div>
+
+            <!-- Encounter Banner for 3-way Comparison -->
+            <div class="encounter-alert-banner hidden" id="unsupportedComparisonBanner" role="status" aria-live="polite">
+              <div class="encounter-alert-icon" aria-hidden="true">!</div>
+              <div class="encounter-alert-body">
+                <div class="encounter-alert-title" id="compEncounterTitle">Not a Supported Fruit</div>
+                <div class="encounter-alert-desc" id="compEncounterDesc">None of the 3 models detected Watermelon, Dragon Fruit, Kiwi, or Orange in this photo.</div>
+              </div>
+            </div>
+
+            <!-- 3 Simple Real-Time Charts (Speed, Confidence & Fruits Found) -->
+            <div class="comp-charts-grid comp-charts-grid-3">
+              <!-- Speed Graph -->
+              <div class="comp-chart-card">
+                <div class="comp-chart-head">
+                  <div>
+                    <div class="comp-chart-title">Speed (ms)</div>
+                    <div class="comp-chart-sub">Lower is faster</div>
+                  </div>
+                  <span class="comp-winner-pill speed hidden" id="winnerSpeedBadge">--</span>
+                </div>
+                <div class="comp-bars-list">
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">MobileNetV3</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill speed" id="barMobSpeed" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valMobSpeed">--</span>
+                  </div>
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">EfficientNet-B0</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill speed" id="barEffSpeed" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valEffSpeed">--</span>
+                  </div>
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">ResNet50</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill speed" id="barResSpeed" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valResSpeed">--</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Confidence Graph -->
+              <div class="comp-chart-card">
+                <div class="comp-chart-head">
+                  <div>
+                    <div class="comp-chart-title">Confidence (%)</div>
+                    <div class="comp-chart-sub">How sure each model is</div>
+                  </div>
+                  <span class="comp-winner-pill conf hidden" id="winnerConfBadge">--</span>
+                </div>
+                <div class="comp-bars-list">
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">MobileNetV3</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill conf" id="barMobConf" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valMobConf">--</span>
+                  </div>
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">EfficientNet-B0</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill conf" id="barEffConf" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valEffConf">--</span>
+                  </div>
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">ResNet50</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill conf" id="barResConf" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valResConf">--</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fruits Found Graph -->
+              <div class="comp-chart-card">
+                <div class="comp-chart-head">
+                  <div>
+                    <div class="comp-chart-title">Fruits Found</div>
+                    <div class="comp-chart-sub">Total detected in photo</div>
+                  </div>
+                  <span class="comp-winner-pill count hidden" id="winnerCountBadge">--</span>
+                </div>
+                <div class="comp-bars-list">
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">MobileNetV3</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill count" id="barMobCount" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valMobCount">--</span>
+                  </div>
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">EfficientNet-B0</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill count" id="barEffCount" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valEffCount">--</span>
+                  </div>
+                  <div class="comp-bar-row">
+                    <span class="comp-bar-label">ResNet50</span>
+                    <div class="comp-bar-track"><div class="comp-bar-fill count" id="barResCount" style="width: 0%;"></div></div>
+                    <span class="comp-bar-val" id="valResCount">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Clean Clickable Model Result Cards with Bounding-Box Photo Previews -->
+            <div class="models-comparison-grid">
+              <!-- MobileNetV3 -->
+              <div class="model-compare-card" id="cardCompMob" data-compare-arch="mobilenet_v3" title="Click to display MobileNetV3 boxes on photo">
+                <div class="comp-card-top">
+                  <div class="comp-card-title-row">
+                    <h3 class="comp-model-name">MobileNetV3</h3>
+                    <span class="comp-badge hidden" id="badgeCompMob">--</span>
+                  </div>
+                </div>
+                <div class="comp-photo-wrap">
+                  <canvas class="comp-photo-canvas" id="compMobCanvas"></canvas>
+                </div>
+                <div class="comp-metrics-list">
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Speed</span>
+                    <span class="comp-v lime" id="compMobLatency">--</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Avg Conf</span>
+                    <span class="comp-v teal" id="compMobConf">--</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Detected</span>
+                    <span class="comp-v" id="compMobCount">--</span>
+                  </div>
+                </div>
+                <div class="comp-box-preview" id="compMobBoxesPreview">
+                  <span class="text-muted">Waiting for comparison</span>
+                </div>
+              </div>
+
+              <!-- EfficientNet-B0 -->
+              <div class="model-compare-card" id="cardCompEff" data-compare-arch="efficientnet_b0" title="Click to display EfficientNet-B0 boxes on photo">
+                <div class="comp-card-top">
+                  <div class="comp-card-title-row">
+                    <h3 class="comp-model-name">EfficientNet-B0</h3>
+                    <span class="comp-badge hidden" id="badgeCompEff">--</span>
+                  </div>
+                </div>
+                <div class="comp-photo-wrap">
+                  <canvas class="comp-photo-canvas" id="compEffCanvas"></canvas>
+                </div>
+                <div class="comp-metrics-list">
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Speed</span>
+                    <span class="comp-v lime" id="compEffLatency">--</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Avg Conf</span>
+                    <span class="comp-v teal" id="compEffConf">--</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Detected</span>
+                    <span class="comp-v" id="compEffCount">--</span>
+                  </div>
+                </div>
+                <div class="comp-box-preview" id="compEffBoxesPreview">
+                  <span class="text-muted">Waiting for comparison</span>
+                </div>
+              </div>
+
+              <!-- ResNet50 -->
+              <div class="model-compare-card" id="cardCompRes" data-compare-arch="resnet50" title="Click to display ResNet50 boxes on photo">
+                <div class="comp-card-top">
+                  <div class="comp-card-title-row">
+                    <h3 class="comp-model-name">ResNet50</h3>
+                    <span class="comp-badge hidden" id="badgeCompRes">--</span>
+                  </div>
+                </div>
+                <div class="comp-photo-wrap">
+                  <canvas class="comp-photo-canvas" id="compResCanvas"></canvas>
+                </div>
+                <div class="comp-metrics-list">
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Speed</span>
+                    <span class="comp-v lime" id="compResLatency">--</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Avg Conf</span>
+                    <span class="comp-v teal" id="compResConf">--</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Detected</span>
+                    <span class="comp-v" id="compResCount">--</span>
+                  </div>
+                </div>
+                <div class="comp-box-preview" id="compResBoxesPreview">
+                  <span class="text-muted">Waiting for comparison</span>
+                </div>
+              </div>
+            </div>
+            <!-- Selected Model Full Details Drawer (Inside Comparison Modal) -->
+            <div class="comp-details-panel hidden" id="compDetailsPanel">
+              <div class="comp-details-head">
+                <div>
+                  <h3 class="comp-details-title" id="compDetailsTitle">Model Details</h3>
+                  <p class="comp-details-sub" id="compDetailsSubtitle">--</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnHideCompDetails">Hide Details</button>
+              </div>
+              <div class="comp-details-fruits-grid" id="compDetailsFruitsGrid"></div>
+            </div>
+
+            <div class="comp-footer-hint">Click any model card above to view full fruit counts &amp; details · Click Close to return</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCAN HISTORY -->
+      <section class="tab-pane" id="tab-history">
+        <div class="fruit-card history-main-card">
+          <div class="card-header history-toolbar" id="historyCardToolbar">
+            <!-- History Dropdown Filters (Fruit Type & Date Range) -->
+            <div class="history-filters-row" id="historyFiltersRow">
+              <div class="fruit-dropdown history-filter-dropdown" id="historyFruitDropdown" data-fruit="All">
+                <button type="button" class="fruit-dropdown-trigger" id="historyFruitTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter History by Fruit">
+                  <span class="fruit-dropdown-value">
+                    <span class="fruit-dot" id="historyFruitTriggerDot" hidden></span>
+                    <span id="historyFruitTriggerText">All Fruits</span>
+                  </span>
+                  <svg class="fruit-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="fruit-dropdown-menu" id="historyFruitMenu" role="listbox" aria-label="History Fruit Options" hidden>
+                  <button type="button" class="fruit-option active" data-history-filter="All" data-filter="All" role="option" aria-selected="true">
+                    <span>All Fruits</span>
+                  </button>
+                  <button type="button" class="fruit-option" data-history-filter="Watermelon" data-filter="Watermelon" role="option" aria-selected="false">
+                    <span class="fruit-dot fruit-dot-watermelon"></span>
+                    <span>Watermelon</span>
+                  </button>
+                  <button type="button" class="fruit-option" data-history-filter="Dragon Fruit" data-filter="Dragon Fruit" role="option" aria-selected="false">
+                    <span class="fruit-dot fruit-dot-dragon"></span>
+                    <span>Dragon Fruit</span>
+                  </button>
+                  <button type="button" class="fruit-option" data-history-filter="Kiwi" data-filter="Kiwi" role="option" aria-selected="false">
+                    <span class="fruit-dot fruit-dot-kiwi"></span>
+                    <span>Kiwi</span>
+                  </button>
+                  <button type="button" class="fruit-option" data-history-filter="Orange" data-filter="Orange" role="option" aria-selected="false">
+                    <span class="fruit-dot fruit-dot-orange"></span>
+                    <span>Orange</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="history-date-dropdown" id="historyDateDropdown" data-date-filter="all">
+                <button type="button" class="fruit-dropdown-trigger history-date-trigger" id="historyDateTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter History by Date">
+                  <span class="fruit-dropdown-value">
+                    <span id="historyDateTriggerText">All Dates</span>
+                  </span>
+                  <svg class="fruit-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="fruit-dropdown-menu history-date-menu" id="historyDateMenu" role="listbox" aria-label="History Date Range Options" hidden>
+                  <button type="button" class="history-date-option active" data-date-filter="all" role="option" aria-selected="true">All Dates</button>
+                  <button type="button" class="history-date-option" data-date-filter="today" role="option" aria-selected="false">Today</button>
+                  <button type="button" class="history-date-option" data-date-filter="yesterday" role="option" aria-selected="false">Yesterday</button>
+                  <button type="button" class="history-date-option" data-date-filter="last7" role="option" aria-selected="false">Last 7 Days</button>
+                  <button type="button" class="history-date-option" data-date-filter="month" role="option" aria-selected="false">This Month</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="history-actions" id="historyActionsBar">
+              <div class="export-dropdown" id="exportDropdown">
+                <button type="button" class="btn btn-secondary" id="btnExportDropdown" aria-haspopup="true" aria-expanded="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Export</span>
+                  <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="export-dropdown-menu hidden" id="exportDropdownMenu" role="menu">
+                  <button type="button" class="export-option-btn" id="btnExportCsv" role="menuitem">
+                    <span class="export-badge csv">CSV</span>
+                    <span>Export as CSV</span>
+                  </button>
+                  <button type="button" class="export-option-btn" id="btnExportPdf" role="menuitem">
+                    <span class="export-badge pdf">PDF</span>
+                    <span>Export as PDF</span>
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-danger" id="btnClearHistory">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Clear History</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="history-list" id="historyList">
+            <div class="empty-history-box" id="emptyHistoryBox">
+              <div class="upload-icon-circle">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <h3>No Scan History Yet</h3>
+              <p>Every time you scan a fruit photo on the Dashboard, it is automatically cataloged here.</p>
+            </div>
+          </div>
+
+          <!-- In-Page History Item Detail View (Stays inside Scan History tab) -->
+          <div class="history-detail-view hidden" id="historyDetailView">
+            <div class="history-detail-topbar">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnHistoryDetailBack">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Back to History</span>
+              </button>
+              <div class="history-detail-meta" id="historyDetailMeta">--</div>
+              <div class="export-dropdown" id="detailExportDropdown">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnDetailExportDropdown" aria-haspopup="true" aria-expanded="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Export</span>
+                  <svg class="chevron-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="export-dropdown-menu hidden" id="detailExportDropdownMenu" role="menu">
+                  <button type="button" class="export-option-btn" id="btnDetailExportCsv" role="menuitem">
+                    <span class="export-badge csv">CSV</span>
+                    <span>Export as CSV</span>
+                  </button>
+                  <button type="button" class="export-option-btn" id="btnDetailExportPdf" role="menuitem">
+                    <span class="export-badge pdf">PDF</span>
+                    <span>Export as PDF</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="history-detail-grid">
+              <div class="history-detail-photo-card">
+                <canvas class="history-detail-canvas" id="historyDetailCanvas"></canvas>
+              </div>
+              <div class="history-detail-info-card">
+                <div class="comp-metrics-list" id="historyDetailMetrics">
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Detected</span>
+                    <span class="comp-v" id="histDetTotal">0</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Avg Conf</span>
+                    <span class="comp-v teal" id="histDetConf">0.0%</span>
+                  </div>
+                  <div class="comp-metric-row">
+                    <span class="comp-k">Speed</span>
+                    <span class="comp-v lime" id="histDetLatency">-- ms</span>
+                  </div>
+                </div>
+                <div class="history-detail-section-title">Per-Fruit Breakdown</div>
+                <div class="history-detail-fruits-grid" id="historyDetailFruitsGrid"></div>
+                <div class="history-detail-section-title">All Fruits &amp; Confidence</div>
+                <div class="history-detail-fruits-list" id="historyDetailAllList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MODEL METRICS -->
+      <section class="tab-pane" id="tab-metrics">
+        <div class="fruit-card specs-card">
+          <div class="eval-metrics-scroll">
+            <!-- PART 1: OVERALL METRICS PER MODEL (Clean Pie + Core Metrics) -->
+            <div class="eval-section-header">
+              <div class="eval-panel-title">Overall Model Metrics (120 Images &middot; 822 GT Boxes)</div>
+              <div class="eval-legend">
+                <span class="eval-legend-item"><span class="eval-dot tp"></span>Correct (TP)</span>
+                <span class="eval-legend-item"><span class="eval-dot fp"></span>False Positive (FP)</span>
+                <span class="eval-legend-item"><span class="eval-dot fn"></span>Missed (FN)</span>
+              </div>
+            </div>
+
+            <div class="eval-overall-cards-grid" id="evalOverallCardsGrid"></div>
+
+            <!-- PART 2: FOCUSED PER-MODEL FRUIT BREAKDOWN -->
+            <div class="eval-detail-section">
+              <div class="eval-grouped-bar">
+                <div class="eval-panel-title" id="evalDetailHeading">Per-Fruit Breakdown</div>
+                <div class="segmented-ctrl eval-model-tabs" id="evalModelFilterGroup">
+                  <button type="button" class="seg-btn" data-eval-model="mobilenet_v3">MobileNetV3</button>
+                  <button type="button" class="seg-btn" data-eval-model="efficientnet_b0">EfficientNet-B0</button>
+                  <button type="button" class="seg-btn active" data-eval-model="resnet50">ResNet50</button>
+                </div>
+              </div>
+
+              <div class="eval-detail-split">
+                <div class="eval-panel eval-fruit-bars-panel">
+                  <div class="eval-panel-title">F1-Score by Fruit</div>
+                  <div class="eval-fruit-bars-list" id="evalFruitBarsList"></div>
+                </div>
+
+                <div class="eval-panel eval-table-panel">
+                  <div class="table-container eval-table-wrap">
+                    <table class="detection-table eval-table">
+                      <thead>
+                        <tr>
+                          <th>FRUIT</th>
+                          <th>TP / FP / FN</th>
+                          <th>PRECISION</th>
+                          <th>RECALL</th>
+                          <th>F1-SCORE</th>
+                          <th>ACCURACY</th>
+                          <th>IMG ACC</th>
+                          <th>AVG CONF</th>
+                        </tr>
+                      </thead>
+                      <tbody id="evalDetailTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS -->
+      <section class="tab-pane" id="tab-settings">
+        <div class="fruit-card settings-card">
+          <div class="settings-form">
+            <div class="settings-categories-grid">
+              <!-- Category 1: Appearance & Accessibility -->
+              <div class="settings-category-card">
+                <div class="settings-cat-head">
+                  <div class="settings-cat-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="5"></circle>
+                      <line x1="12" y1="1" x2="12" y2="3"></line>
+                      <line x1="12" y1="21" x2="12" y2="23"></line>
+                      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                      <line x1="1" y1="12" x2="3" y2="12"></line>
+                      <line x1="21" y1="12" x2="23" y2="12"></line>
+                      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="settings-cat-title">Appearance &amp; Accessibility</h3>
+                    <p class="settings-cat-sub">Customize theme contrast and typography readability.</p>
+                  </div>
+                </div>
+
+                <div class="settings-cat-body">
+                  <!-- Theme Mode -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label">Theme Mode</label>
+                      <p class="setting-desc">Switch between Dark Mode and Light Mode.</p>
+                    </div>
+                    <div class="setting-ctrl segmented-ctrl" id="settingThemeGroup">
+                      <button type="button" class="seg-btn active" data-theme="dark">Dark Mode</button>
+                      <button type="button" class="seg-btn" data-theme="light">Light Mode</button>
+                    </div>
+                  </div>
+
+                  <!-- Text Size -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label">Text Size</label>
+                      <p class="setting-desc">Adjust text scale across cards, controls, and tables.</p>
+                    </div>
+                    <div class="setting-ctrl segmented-ctrl" id="settingTextSizeGroup">
+                      <button type="button" class="seg-btn active" data-text-size="normal">Normal</button>
+                      <button type="button" class="seg-btn" data-text-size="large">Large</button>
+                      <button type="button" class="seg-btn" data-text-size="xlarge">Extra Large</button>
+                    </div>
+                  </div>
+
+                  <!-- High Contrast -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label" for="settingHighContrast">High Contrast Borders</label>
+                      <p class="setting-desc">Strengthens outlines and text contrast on cards and buttons.</p>
+                    </div>
+                    <div class="setting-ctrl">
+                      <label class="toggle-switch">
+                        <input type="checkbox" id="settingHighContrast">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category 2: Detection & Overlay Display -->
+              <div class="settings-category-card">
+                <div class="settings-cat-head">
+                  <div class="settings-cat-icon icon-teal" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 7V4h3"></path>
+                      <path d="M20 7V4h-3"></path>
+                      <path d="M4 17v3h3"></path>
+                      <path d="M20 17v3h-3"></path>
+                      <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="settings-cat-title">Detection &amp; Display</h3>
+                    <p class="settings-cat-sub">Default confidence cutoff and photo annotation overlays.</p>
+                  </div>
+                </div>
+
+                <div class="settings-cat-body">
+                  <!-- Default Confidence Threshold -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label">Confidence Threshold</label>
+                      <p class="setting-desc">Minimum score required to show a detected fruit box.</p>
+                    </div>
+                    <div class="setting-ctrl segmented-ctrl" id="settingDefaultThreshGroup">
+                      <button type="button" class="seg-btn" data-threshold="0.25">25%</button>
+                      <button type="button" class="seg-btn active" data-threshold="0.50">50%</button>
+                      <button type="button" class="seg-btn" data-threshold="0.75">75%</button>
+                    </div>
+                  </div>
+
+                  <!-- Show Bounding Boxes -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label" for="settingShowBoxes">Show Bounding Boxes</label>
+                      <p class="setting-desc">Display detected fruit boxes on the photo automatically.</p>
+                    </div>
+                    <div class="setting-ctrl">
+                      <label class="toggle-switch">
+                        <input type="checkbox" id="settingShowBoxes" checked>
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Show Confidence Score on Labels -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label" for="settingShowLabelConf">Confidence on Labels</label>
+                      <p class="setting-desc">Include the percentage confidence next to each fruit label.</p>
+                    </div>
+                    <div class="setting-ctrl">
+                      <label class="toggle-switch">
+                        <input type="checkbox" id="settingShowLabelConf" checked>
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category 3: Performance & Inference Engine -->
+              <div class="settings-category-card">
+                <div class="settings-cat-head">
+                  <div class="settings-cat-icon icon-amber" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="settings-cat-title">Performance &amp; Engine</h3>
+                    <p class="settings-cat-sub">Balance CPU inference speed vs. dense-scene detail.</p>
+                  </div>
+                </div>
+
+                <div class="settings-cat-body">
+                  <!-- Inference Speed Mode -->
+                  <div class="setting-item setting-item-col">
+                    <div class="setting-info">
+                      <label class="setting-label">Inference Speed Profile</label>
+                      <p class="setting-desc" id="settingSpeedDesc">Balanced: Standard ONNX resolution (640–800px) with full multi-fruit scene pass.</p>
+                    </div>
+                    <div class="setting-ctrl segmented-ctrl segmented-ctrl-full" id="settingSpeedModeGroup">
+                      <button type="button" class="seg-btn" data-speed="fast">Fast</button>
+                      <button type="button" class="seg-btn active" data-speed="balanced">Balanced</button>
+                      <button type="button" class="seg-btn" data-speed="high_detail">High Detail</button>
+                    </div>
+                  </div>
+
+                  <!-- Live Engine Connection -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label">Inference Engine</label>
+                      <div class="settings-engine-status">
+                        <span class="status-dot" id="settingsBackendDot"></span>
+                        <span id="settingsBackendText">Checking ONNX runtime...</span>
+                      </div>
+                    </div>
+                    <div class="setting-ctrl">
+                      <button type="button" class="btn btn-secondary btn-sm" id="btnSettingsTestConn">Test Connection</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category 4: Data & Storage -->
+              <div class="settings-category-card">
+                <div class="settings-cat-head">
+                  <div class="settings-cat-icon icon-blue" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="settings-cat-title">System &amp; Storage</h3>
+                    <p class="settings-cat-sub">Manage local scan logging and saved browser preferences.</p>
+                  </div>
+                </div>
+
+                <div class="settings-cat-body">
+                  <!-- Auto-Save History -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label" for="settingAutoSaveHistory">Auto-Save Scans to History</label>
+                      <p class="setting-desc">Automatically log completed detections and comparisons.</p>
+                    </div>
+                    <div class="setting-ctrl">
+                      <label class="toggle-switch">
+                        <input type="checkbox" id="settingAutoSaveHistory" checked>
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Recorded History Storage -->
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <label class="setting-label">Local Scan Storage</label>
+                      <p class="setting-desc" id="settingsStorageSummary">0 recorded scans stored locally</p>
+                    </div>
+                    <div class="setting-ctrl">
+                      <button type="button" class="btn btn-danger btn-sm" id="btnSettingsClearHistory">Clear History</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions Footer -->
+            <div class="settings-actions">
+              <button type="button" class="btn btn-secondary" id="btnResetSettings">Reset Preferences to Defaults</button>
+              <span class="save-toast hidden" id="settingsSaveToast">Preferences updated!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: FARMER PROFILE -->
+      <section class="tab-pane" id="tab-profile">
+        <div class="fruit-card profile-card">
+          <div class="profile-layout">
+            <!-- Left Identity & Photo Card -->
+            <div class="profile-identity-panel">
+              <div class="profile-avatar-circle" id="profileAvatarCircle">
+                <img id="profileAvatarPreviewImg" alt="Farmer profile photo" hidden>
+                <span class="profile-avatar-initials" id="profileAvatarInitials">F</span>
+              </div>
+              <input type="file" id="profilePhotoInput" accept="image/*" class="file-input-hidden">
+              <div class="profile-photo-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btnUploadProfilePhoto">Upload Photo</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRemoveProfilePhoto">Remove</button>
+              </div>
+              <div class="profile-preview-text">
+                <div class="profile-preview-name" id="profilePreviewName">Farmer</div>
+                <div class="profile-preview-sub" id="profilePreviewFarm" hidden></div>
+              </div>
+              <div class="profile-stats-row">
+                <div class="profile-stat-box">
+                  <div class="profile-stat-label">Saved Scans</div>
+                  <div class="profile-stat-val" id="profileStatScans">0</div>
+                </div>
+                <div class="profile-stat-box">
+                  <div class="profile-stat-label">Fruits Logged</div>
+                  <div class="profile-stat-val teal" id="profileStatFruits">0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Details Form -->
+            <form class="profile-form-panel" id="profileForm">
+              <div class="profile-form-grid">
+                <div class="profile-field">
+                  <label class="profile-field-label" for="profileNameInput">Farmer Name</label>
+                  <input type="text" class="profile-input" id="profileNameInput" maxlength="40" placeholder="Enter your name (used in Dashboard greeting)">
+                </div>
+                <div class="profile-field">
+                  <label class="profile-field-label" for="profileFarmInput">Farm / Orchard Name</label>
+                  <input type="text" class="profile-input" id="profileFarmInput" maxlength="60" placeholder="e.g. Green Harvest Orchard (optional)">
+                </div>
+              </div>
+              <div class="profile-form-actions">
+                <button type="submit" class="btn btn-primary" id="btnSaveProfile">Save Profile</button>
+                <button type="button" class="btn btn-secondary" id="btnResetProfile">Reset Defaults</button>
+                <span class="save-toast hidden" id="profileSaveToast">Profile saved!</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FARM MANAGER VIEWS (Sidebar 2)
+           ================================================================ -->
+      <section class="tab-pane ops-pane" id="tab-mgr-overview">
+        <div class="fruit-card ops-toolbar-card">
+          <div class="ops-toolbar">
+            <div class="segmented-ctrl" id="mgrDateScopeGroup">
+              <button type="button" class="seg-btn" data-scope="today">Today</button>
+              <button type="button" class="seg-btn" data-scope="7d">Last 7 Days</button>
+              <button type="button" class="seg-btn active" data-scope="all">All Time</button>
+            </div>
+            <div class="ops-toolbar-right">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnMgrSyncHistory" title="Import recorded Watchman history into Manager database">Sync Past Scans</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnMgrOverviewRefresh">Refresh</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnMgrPrintReport">Print Report</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnMgrExportJson">Export JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ops-kpi-grid">
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">Total Harvest Counted</div>
+            <div class="ops-kpi-val accent-teal" id="mgrKpiFruits">0</div>
+            <div class="ops-kpi-sub" id="mgrKpiScansSub">0 batch scans</div>
+          </div>
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">Target Attainment</div>
+            <div class="ops-kpi-val" id="mgrKpiTargetPct">0%</div>
+            <div class="ops-kpi-sub" id="mgrKpiTargetSub">0 / 0 quota fruits</div>
+          </div>
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">Batch Approval Rate</div>
+            <div class="ops-kpi-val accent-blue" id="mgrKpiApprovalPct">0%</div>
+            <div class="ops-kpi-sub" id="mgrKpiVerifiedFruitsSub">0 approved · 0 pending</div>
+          </div>
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">Quality &amp; Alerts</div>
+            <div class="ops-kpi-val accent-amber" id="mgrKpiQualityPct">—</div>
+            <div class="ops-kpi-sub" id="mgrKpiFlaggedSub">0 flagged batches</div>
+          </div>
+        </div>
+
+        <div class="ops-overview-grid">
+          <!-- Harvest Target Progress -->
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Crop Yield vs. Targets</h2>
+                <p class="card-subtitle">Actual fruit counts vs. quota per crop</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="mgr-targets">Set Targets</button>
+            </div>
+            <div class="ops-panel-body ops-yield-bars" id="opsYieldBars"></div>
+          </div>
+
+          <!-- Crop Mix Donut -->
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Harvest Mix Share</h2>
+                <p class="card-subtitle">Breakdown across Watermelon, Dragon Fruit, Kiwi &amp; Orange</p>
+              </div>
+              <span class="badge-pill" id="mgrAvgConfPill">Avg Conf: —</span>
+            </div>
+            <div class="ops-panel-body mgr-donut-layout" id="mgrDonutContainer"></div>
+          </div>
+        </div>
+
+        <div class="ops-overview-grid">
+          <!-- 7-Day Daily Harvest Trend -->
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">7-Day Harvest Trend</h2>
+                <p class="card-subtitle">Daily recorded fruit output over the past week</p>
+              </div>
+              <span class="badge-pill" id="mgrPeakDayLabel">Peak: —</span>
+            </div>
+            <div class="ops-panel-body mgr-chart-wrap" id="mgrTrendChart"></div>
+          </div>
+
+          <!-- Model Usage & Watchman Summary -->
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Model Speed &amp; Quality Summary</h2>
+                <p class="card-subtitle">Inference speed &amp; confidence across batches</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-tab-jump="mgr-audit">Review Batches</button>
+            </div>
+            <div class="ops-panel-body ops-model-summary-list" id="opsModelSummaryList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane ops-pane" id="tab-mgr-audit">
+        <div class="fruit-card ops-panel">
+          <div class="ops-toolbar">
+            <div class="ops-toolbar-left">
+              <input type="text" id="mgrSearchInput" class="ops-input ops-select-compact" placeholder="Search watchman or note...">
+              <select id="mgrFilterStatus" class="ops-input ops-select-compact">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending Review</option>
+                <option value="Verified">Approved</option>
+                <option value="Flagged">Flagged / Recount</option>
+              </select>
+              <select id="mgrFilterFruit" class="ops-input ops-select-compact">
+                <option value="">All Fruits</option>
+                <option value="Watermelon">Watermelon</option>
+                <option value="Dragon Fruit">Dragon Fruit</option>
+                <option value="Kiwi">Kiwi</option>
+                <option value="Orange">Orange</option>
+              </select>
+              <select id="mgrFilterModel" class="ops-input ops-select-compact">
+                <option value="">All Models</option>
+                <option value="mobilenet_v3">MobileNetV3</option>
+                <option value="efficientnet_b0">EfficientNet-B0</option>
+                <option value="resnet50">ResNet50</option>
+              </select>
+            </div>
+            <div class="ops-toolbar-right">
+              <button type="button" class="btn btn-primary btn-sm" id="btnMgrBulkVerify" title="Approve all pending batches meeting confidence cutoff">Approve Clean Pending</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnMgrRefresh">Refresh</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnMgrExportCsv">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="mgr-qc-strip" id="mgrQcSummaryStrip"></div>
+
+          <div class="table-container ops-table-wrap">
+            <table class="detection-table ops-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Watchman / Farm</th>
+                  <th>Model</th>
+                  <th>Fruits Counted</th>
+                  <th>Confidence</th>
+                  <th>Latency</th>
+                  <th>Status</th>
+                  <th>Manager Decision</th>
+                </tr>
+              </thead>
+              <tbody id="mgrScansTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane ops-pane" id="tab-mgr-targets">
+        <div class="ops-two-col-grid">
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Harvest Quotas &amp; Quality Policy</h2>
+                <p class="card-subtitle">Configure target fruit counts &amp; confidence alert threshold</p>
+              </div>
+            </div>
+            <div class="ops-panel-body ops-targets-col">
+              <form id="mgrTargetsForm" class="ops-form">
+                <div class="ops-form-row">
+                  <div class="ops-field">
+                    <label for="tgtWatermelon">Watermelon Target</label>
+                    <input type="number" id="tgtWatermelon" class="ops-input" min="0" max="10000" placeholder="Enter target (e.g. 30)">
+                  </div>
+                  <div class="ops-field">
+                    <label for="tgtDragonFruit">Dragon Fruit Target</label>
+                    <input type="number" id="tgtDragonFruit" class="ops-input" min="0" max="10000" placeholder="Enter target (e.g. 60)">
+                  </div>
+                </div>
+                <div class="ops-form-row">
+                  <div class="ops-field">
+                    <label for="tgtKiwi">Kiwi Target</label>
+                    <input type="number" id="tgtKiwi" class="ops-input" min="0" max="10000" placeholder="Enter target (e.g. 100)">
+                  </div>
+                  <div class="ops-field">
+                    <label for="tgtOrange">Orange Target</label>
+                    <input type="number" id="tgtOrange" class="ops-input" min="0" max="10000" placeholder="Enter target (e.g. 150)">
+                  </div>
+                </div>
+                <div class="ops-field">
+                  <label for="tgtMinConfAlert">Quality Alert Confidence Cutoff (%)</label>
+                  <input type="number" id="tgtMinConfAlert" class="ops-input" min="10" max="95" placeholder="Uses Admin auto-flag % if blank">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Harvest Quotas</button>
+              </form>
+
+              <div class="ops-calib-card">
+                <div class="ops-calib-title">Post Harvest Instruction / Note</div>
+                <form id="mgrNoteForm" class="ops-form-row" style="margin-top: 8px;">
+                  <input type="text" id="mgrNoteInput" class="ops-input" placeholder="e.g. Prioritize ripe Dragon Fruit crates before 4 PM" required>
+                  <button type="submit" class="btn btn-secondary btn-sm">Add Note</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Live Harvest Alerts &amp; Notes</h2>
+                <p class="card-subtitle">Automated quality/quota insights + saved harvest notes</p>
+              </div>
+            </div>
+            <div class="ops-panel-body ops-feed-list" id="mgrSmartAlertsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ADMIN VIEWS (Sidebar 3)
+           ================================================================ -->
+      <section class="tab-pane ops-pane" id="tab-adm-overview">
+        <div class="fruit-card ops-toolbar-card">
+          <div class="ops-toolbar">
+            <div class="ops-toolbar-left">
+              <span class="ops-status-pill active" id="admStatusModePill">System Online</span>
+              <span class="ops-feed-sub" id="admHeaderPathNote">AI Engine Ready</span>
+            </div>
+            <div class="ops-toolbar-right">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAdminTestHealth">Check Connection</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAdminReloadEngine">Refresh AI Models</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAdminExportSnapshot">Download Backup</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAdmRefresh">Refresh</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ops-kpi-grid">
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">AI Engine</div>
+            <div class="ops-kpi-val" id="admKpiRuntime">ONNX</div>
+            <div class="ops-kpi-sub" id="admKpiDeviceSub">Checking engine...</div>
+          </div>
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">AI Models Ready</div>
+            <div class="ops-kpi-val accent-teal" id="admKpiModelsCount">0 / 9</div>
+            <div class="ops-kpi-sub" id="admKpiEnabledSub">3 of 3 detectors enabled</div>
+          </div>
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">Database Storage</div>
+            <div class="ops-kpi-val accent-blue" id="admKpiDbSize">0 KB</div>
+            <div class="ops-kpi-sub" id="admKpiTotalRowsSub">0 scans · 0 members</div>
+          </div>
+          <div class="fruit-card ops-kpi-card">
+            <div class="ops-kpi-label">Scanning Access</div>
+            <div class="ops-kpi-val accent-amber" id="admKpiMaintState">Active</div>
+            <div class="ops-kpi-sub" id="admKpiConfigUpdatedSub">Default rules</div>
+          </div>
+        </div>
+
+        <div class="ops-overview-grid">
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">AI Detector Usage</h2>
+                <p class="card-subtitle">How often each AI detector is used and its average scan time</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="adm-audit">View Model Files</button>
+            </div>
+            <div class="ops-panel-body ops-yield-bars" id="admArchUsageBars"></div>
+          </div>
+
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Active System Rules</h2>
+                <p class="card-subtitle">Settings currently active for Farm Watchmen &amp; Managers</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-tab-jump="adm-config">Edit Scan Rules</button>
+            </div>
+            <div class="ops-panel-body ops-calib-grid ops-calib-grid-1" id="admOverviewPolicyList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane ops-pane" id="tab-adm-config">
+        <div class="fruit-card ops-toolbar-card">
+          <div class="ops-toolbar">
+            <div class="ops-toolbar-left">
+              <span class="ops-operator-label">Quick Presets:</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-adm-preset="balanced">Balanced (Recommended)</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-adm-preset="strict">Strict Accuracy</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-adm-preset="fast">Fast Scanning</button>
+            </div>
+            <div class="ops-toolbar-right">
+              <span class="ops-feed-sub" id="cfgLastUpdatedLabel">Using default rules</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="adminSystemConfigForm" class="ops-scans-stack">
+          <div class="ops-two-col-grid">
+            <div class="fruit-card ops-panel ops-equal-panel">
+              <div class="card-header">
+                <div class="card-titles">
+                  <h2 class="card-title">General Scan Rules &amp; Banner</h2>
+                  <p class="card-subtitle">Set app-wide scanning behavior and team announcements</p>
+                </div>
+              </div>
+              <div class="ops-panel-body ops-form">
+                <div class="ops-admin-toggle-row">
+                  <div>
+                    <div class="setting-label">Pause Fruit Scanning (Maintenance)</div>
+                    <div class="setting-desc">Turn on to temporarily block new Watchman scans while making changes.</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="cfgMaintenanceMode">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="ops-field">
+                  <label for="cfgSystemNotice">Team Announcement Banner (Optional)</label>
+                  <input type="text" id="cfgSystemNotice" class="ops-input" placeholder="e.g. Please use ResNet50 when counting full harvest crates today">
+                </div>
+                <div class="ops-form-row">
+                  <div class="ops-field">
+                    <label for="cfgDefaultThresh">Minimum Match %</label>
+                    <select id="cfgDefaultThresh" class="ops-input">
+                      <option value="0.25">25% (More Detections)</option>
+                      <option value="0.50">50% (Balanced)</option>
+                      <option value="0.75">75% (Strict Only)</option>
+                    </select>
+                  </div>
+                  <div class="ops-field">
+                    <label for="cfgDefaultSpeed">Default Scan Speed</label>
+                    <select id="cfgDefaultSpeed" class="ops-input">
+                      <option value="fast">Fast (Quick Checks)</option>
+                      <option value="balanced">Balanced (Normal)</option>
+                      <option value="high_detail">High Detail (Dense Crates)</option>
+                    </select>
+                  </div>
+                  <div class="ops-field">
+                    <label for="cfgAutoFlagConf">Auto-Flag Below (%)</label>
+                    <input type="number" id="cfgAutoFlagConf" class="ops-input" min="0" max="95" step="1" value="55" title="Scans below this % are flagged for Manager review">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fruit-card ops-panel ops-equal-panel">
+              <div class="card-header">
+                <div class="card-titles">
+                  <h2 class="card-title">Active AI Detectors</h2>
+                  <p class="card-subtitle">Choose which fruit recognition models Watchmen can use</p>
+                </div>
+              </div>
+              <div class="ops-panel-body ops-calib-edit-list">
+                <div class="ops-calib-edit-row">
+                  <label class="ops-check-inline">
+                    <input type="checkbox" id="cfgEnableMobileNet" checked>
+                    <span><strong>MobileNetV3</strong> <span class="ops-feed-sub">· Fastest for quick field checks</span></span>
+                  </label>
+                </div>
+                <div class="ops-calib-edit-row">
+                  <label class="ops-check-inline">
+                    <input type="checkbox" id="cfgEnableEfficientNet" checked>
+                    <span><strong>EfficientNet-B0</strong> <span class="ops-feed-sub">· Balanced speed and accuracy</span></span>
+                  </label>
+                </div>
+                <div class="ops-calib-edit-row">
+                  <label class="ops-check-inline">
+                    <input type="checkbox" id="cfgEnableResNet" checked>
+                    <span><strong>ResNet50</strong> <span class="ops-feed-sub">· Best accuracy for crowded crates</span></span>
+                  </label>
+                </div>
+
+                <details class="adm-advanced-details">
+                  <summary>Advanced: Fine-Tune AI Confidence Scores (Optional)</summary>
+                  <p class="ops-feed-sub adm-adv-hint">Only adjust these if a detector shows confidence percentages that are consistently too high or too low.</p>
+                  <div class="ops-calib-edit-list">
+                    <div class="ops-calib-edit-row">
+                      <strong>MobileNetV3</strong>
+                      <div class="ops-calib-inputs">
+                        <label>Temp <input type="number" step="0.1" min="0.5" max="8" id="cfgTempMobileNet" class="ops-input ops-input-sm" value="3.0"></label>
+                        <label>Bias <input type="number" step="0.05" min="-3" max="3" id="cfgBiasMobileNet" class="ops-input ops-input-sm" value="-0.35"></label>
+                      </div>
+                    </div>
+                    <div class="ops-calib-edit-row">
+                      <strong>EfficientNet-B0</strong>
+                      <div class="ops-calib-inputs">
+                        <label>Temp <input type="number" step="0.1" min="0.5" max="8" id="cfgTempEfficientNet" class="ops-input ops-input-sm" value="2.8"></label>
+                        <label>Bias <input type="number" step="0.05" min="-3" max="3" id="cfgBiasEfficientNet" class="ops-input ops-input-sm" value="-0.15"></label>
+                      </div>
+                    </div>
+                    <div class="ops-calib-edit-row">
+                      <strong>ResNet50</strong>
+                      <div class="ops-calib-inputs">
+                        <label>Temp <input type="number" step="0.1" min="0.5" max="8" id="cfgTempResNet" class="ops-input ops-input-sm" value="2.6"></label>
+                        <label>Bias <input type="number" step="0.05" min="-3" max="3" id="cfgBiasResNet" class="ops-input ops-input-sm" value="0.05"></label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ops-calib-card adm-calib-preview-box">
+                    <div class="ops-calib-meta" id="admCalibPreview">Calculating preview...</div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="fruit-card ops-config-actions-bar">
+            <div class="ops-feed-sub">Changes are saved right away and take effect on the next Watchman scan.</div>
+            <div class="ops-toolbar-right">
+              <button type="button" class="btn btn-secondary" id="btnResetSystemConfig">Reset to Defaults</button>
+              <button type="submit" class="btn btn-primary" id="btnSaveSystemConfig">Save System Rules</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="tab-pane ops-pane" id="tab-adm-users">
+        <div class="ops-two-col-grid">
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Add Team Member</h2>
+                <p class="card-subtitle">Create a Farm Watchman, Farm Manager, or Admin entry</p>
+              </div>
+            </div>
+            <div class="ops-panel-body">
+              <form id="admStaffForm" class="ops-form">
+                <div class="ops-field">
+                  <label for="admStfName">Full Name</label>
+                  <input type="text" id="admStfName" class="ops-input" placeholder="e.g. Maria Santos" required>
+                </div>
+                <div class="ops-form-row">
+                  <div class="ops-field">
+                    <label for="admStfRole">Role</label>
+                    <select id="admStfRole" class="ops-input">
+                      <option value="Watchman">Farm Watchman</option>
+                      <option value="Farm Manager">Farm Manager</option>
+                      <option value="Admin">Admin</option>
+                    </select>
+                  </div>
+                  <div class="ops-field">
+                    <label for="admStfStatus">Status</label>
+                    <select id="admStfStatus" class="ops-input">
+                      <option value="On Duty">Active</option>
+                      <option value="Standby">Standby</option>
+                      <option value="Off Duty">Inactive</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ops-field">
+                  <label for="admStfArea">Assigned Farm Area / Note</label>
+                  <input type="text" id="admStfArea" class="ops-input" placeholder="e.g. North Orchard · Sorting Gate">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Team Member</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="fruit-card ops-panel ops-equal-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Team Directory</h2>
+                <p class="card-subtitle">Change roles, update active status, or remove members</p>
+              </div>
+              <select id="admRoleFilter" class="ops-input ops-select-compact ops-input-sm">
+                <option value="all">All Roles</option>
+                <option value="Watchman">Farm Watchman</option>
+                <option value="Farm Manager">Farm Manager</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div class="mgr-qc-strip" id="admRoleSummaryStrip"></div>
+            <div class="ops-panel-body ops-feed-list" id="admStaffList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane ops-pane" id="tab-adm-audit">
+        <div class="ops-scans-stack">
+          <div class="fruit-card ops-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">Installed AI Fruit Models (9 Files)</h2>
+                <p class="card-subtitle" id="opsModelsRuntimeSub">Checking model files needed for Watermelon, Dragon Fruit, Kiwi &amp; Orange</p>
+              </div>
+              <div class="ops-toolbar-right">
+                <span class="badge-pill" id="admTotalModelsSizePill">0 MB total</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnOpsVerifyModels">Check Model Files</button>
+              </div>
+            </div>
+            <div class="table-container ops-table-wrap">
+              <table class="detection-table ops-table">
+                <thead>
+                  <tr>
+                    <th>Model File</th>
+                    <th>Detector</th>
+                    <th>Fruit Type</th>
+                    <th>Engine</th>
+                    <th>File Size</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="opsModelsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="fruit-card ops-panel">
+            <div class="card-header">
+              <div class="card-titles">
+                <h2 class="card-title">All Saved Scan Logs</h2>
+                <p class="card-subtitle">Search, export, sync, or clean up saved scan history records</p>
+              </div>
+            </div>
+            <div class="ops-toolbar">
+              <div class="ops-toolbar-left">
+                <input type="text" id="admScanSearchInput" class="ops-input ops-select-compact" placeholder="Search watchman, fruit, or note...">
+                <select id="admScanStatusFilter" class="ops-input ops-select-compact">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Verified">Verified</option>
+                  <option value="Flagged">Flagged</option>
+                </select>
+              </div>
+              <div class="ops-toolbar-right">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnAdmSyncHistory">Sync Local Scans</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnAdmExportCsv">Export CSV</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnOpsClearScans">Delete All Logs</button>
+              </div>
+            </div>
+            <div class="table-container ops-table-wrap">
+              <table class="detection-table ops-table">
+                <thead>
+                  <tr>
+                    <th>Date &amp; Time</th>
+                    <th>Watchman / Farm</th>
+                    <th>Detector</th>
+                    <th>Fruits Found</th>
+                    <th>Confidence</th>
+                    <th>Scan Speed</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admScansTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LIVE WEBCAM MODAL -->
+  <div class="modal-backdrop hidden" id="webcamModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Live Camera Capture</h3>
+        <button type="button" class="modal-close-btn" id="btnModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="camera-stream-wrap">
+          <video id="webcamVideo" autoplay playsinline muted></video>
+          <div class="camera-grid-guide"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnSwitchCamera">Switch Camera</button>
+        <button type="button" class="btn btn-primary" id="btnCaptureFrame">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+          </svg>
+          <span>Take Photo & Analyze</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTERED CONFIRMATION & INPUT MODAL -->
+  <div class="modal-backdrop hidden" id="appActionModal" role="dialog" aria-modal="true" aria-labelledby="appActionModalTitle">
+    <div class="modal-dialog app-action-modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="appActionModalTitle">Confirm Action</h3>
+        <button type="button" class="modal-close-btn" id="appActionModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="app-action-modal-body">
+        <p class="app-action-modal-msg" id="appActionModalMsg"></p>
+        <div class="app-action-input-wrap hidden" id="appActionInputWrap">
+          <input type="text" class="ops-input" id="appActionModalInput" maxlength="160">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="appActionModalCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="appActionModalConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js?v=20261201_09"></script>
+  <script src="ops_tabs.js?v=20261201_08"></script>
+</body>
+</html>
